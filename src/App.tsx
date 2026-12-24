@@ -51,7 +51,10 @@ export default function App() {
     try {
       setTogelLoading(true);
       const res = await fetch(`/api/togel/daily?date=${encodeURIComponent(dateKey)}`);
-      if (!res.ok) throw new Error('Gagal memuat pasaran togel');
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Gagal memuat pasaran togel');
+      }
       const data = (await res.json()) as TogelDailyPayload;
       setTogel(data);
     } catch (err) {
@@ -69,6 +72,10 @@ export default function App() {
     try {
       const url = force ? '/api/sports/daily?refresh=1' : '/api/sports/daily';
       const res = await fetch(url);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Layanan API pertandingan belum aktif di server ini. Pastikan Worker aktif dan coba muat ulang.');
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data?.error || 'Tidak dapat terhubung ke layanan data pertandingan.');
