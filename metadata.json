@@ -1,0 +1,6 @@
+{
+  "name": "ArenaSkor - Prediksi Bola, Live Skor & Togel WIB",
+  "description": "Portal prediksi bola semua liga, live skor lengkap dengan line-up pemain, klasemen terbaru, dan prediksi togel 7 pasaran yang otomatis terupdate setiap pergantian tanggal WIB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

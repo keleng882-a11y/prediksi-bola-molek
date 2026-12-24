@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-luxury: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-luxury {
+  font-family: var(--font-luxury);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for wide data tables */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.togel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+.togel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: fadeInFast 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes frameGlowBlue {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(14, 165, 233, 0.22), 0 0 48px rgba(34, 211, 238, 0.08), inset 0 1px 0 rgba(125, 211, 252, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(14, 165, 233, 0.42), 0 0 70px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(186, 230, 253, 0.55);
+  }
+}
+
+@keyframes frameGlowGold {
+  0%, 100% {
+    box-shadow: 0 0 26px rgba(245, 158, 11, 0.28), 0 0 54px rgba(251, 191, 36, 0.1), inset 0 1px 0 rgba(253, 230, 138, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 44px rgba(245, 158, 11, 0.5), 0 0 80px rgba(252, 211, 77, 0.2), inset 0 1px 0 rgba(254, 243, 199, 0.65);
+  }
+}
+
+.banner-ken-burns {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.banner-frame-glow {
+  animation: frameGlowBlue 5s ease-in-out infinite;
+}
+
+.banner-frame-glow-gold {
+  animation: frameGlowGold 5.5s ease-in-out infinite;
+}
+
+.banner-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(125, 211, 252, 0.12) 32%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(14, 165, 233, 0.24) 64%,
+    transparent 100%
+  );
+  animation: sheenSweep 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.banner-sheen-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(252, 211, 77, 0.14) 30%,
+    rgba(255, 251, 235, 0.28) 50%,
+    rgba(245, 158, 11, 0.3) 65%,
+    transparent 100%
+  );
+  animation: sheenSweep 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.banner-glow {
+  animation: glowBreathe 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes marqueeDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-vertical-down {
+  animation: marqueeDown 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-vertical-down-slow {
+  animation: marqueeDown 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-vertical-container:hover .marquee-vertical-down,
+.marquee-vertical-container:hover .marquee-vertical-down-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .banner-ken-burns,
+  .banner-frame-glow,
+  .banner-frame-glow-gold,
+  .banner-sheen::after,
+  .banner-sheen-gold::after,
+  .banner-glow,
+  .marquee-vertical-down,
+  .marquee-vertical-down-slow {
+    animation: none !important;
+  }
+}
