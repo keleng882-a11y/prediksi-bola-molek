@@ -7,6 +7,8 @@ import KlasemenView from './components/KlasemenView';
 import TogelView from './components/TogelView';
 import type { NavView, SportsDailyPayload, TogelDailyPayload } from './types';
 import { getWibClock, type WibClockInfo } from './utils/wib';
+import BG_FOOTBALL_URL from './assets/images/bg_football_arena_1798214668143.jpg';
+import BG_TOGEL_URL from './assets/images/bg_togel_balls_1798214669004.jpg';
 
 const SPORTS_CACHE_PREFIX = 'molektoto_sports_v2_';
 
@@ -134,15 +136,34 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-200 ${
+      className={`relative min-h-screen flex flex-col transition-colors duration-200 ${
         isTogel
-          ? 'bg-[#050E22] text-white selection:bg-sky-500/35 selection:text-cyan-200'
-          : 'bg-[#091224] text-[#F1F5F9] selection:bg-sky-500/30 selection:text-sky-200'
+          ? 'bg-[#040B1D] text-white selection:bg-sky-500/35 selection:text-cyan-200'
+          : 'bg-[#060E1F] text-[#F1F5F9] selection:bg-sky-500/30 selection:text-sky-200'
       }`}
     >
+      {/* Full-viewport atmospheric backdrop: Soccer Stadium & Ball OR Glowing Togel Balls */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <img
+          src={isTogel ? BG_TOGEL_URL : BG_FOOTBALL_URL}
+          alt=""
+          referrerPolicy="no-referrer"
+          className={`h-full w-full object-cover object-center transition-opacity duration-500 ${
+            isTogel ? 'opacity-90 brightness-105' : 'opacity-72 brightness-95'
+          }`}
+        />
+        <div
+          className={`absolute inset-0 ${
+            isTogel
+              ? 'bg-gradient-to-b from-[#040B1E]/60 via-[#040D24]/48 to-[#030919]/78'
+              : 'bg-gradient-to-b from-[#050D1E]/72 via-[#071329]/66 to-[#040A17]/84'
+          }`}
+        />
+      </div>
+
       <TopNav activeView={activeView} onSelectView={setActiveView} />
 
-      <main className="flex-1 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="relative z-10 flex-1 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {activeView === 'beranda' && (
           <BerandaView
             clock={clock}
@@ -198,10 +219,10 @@ export default function App() {
       </main>
 
       <footer
-        className={`border-t py-6 text-xs transition-colors ${
+        className={`relative z-10 border-t py-6 text-xs backdrop-blur-sm transition-colors ${
           isTogel
-            ? 'border-sky-400/30 text-sky-200/75'
-            : 'border-[#263E66] text-slate-300'
+            ? 'border-sky-400/30 bg-[#040C20]/70 text-sky-200/80'
+            : 'border-[#263E66]/80 bg-[#061022]/75 text-slate-300'
         }`}
       >
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">

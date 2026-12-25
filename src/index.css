@@ -211,6 +211,84 @@
   animation-play-state: paused;
 }
 
+@keyframes ballFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ballFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, 9px, 0);
+  }
+}
+
+@keyframes ballSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.fx-ball-float {
+  animation: ballFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-ball-float-alt {
+  animation: ballFloatAlt 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-ball-float-slow {
+  animation: ballFloat 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-ball-spin {
+  animation: ballSpin 16s linear infinite;
+  will-change: transform;
+}
+
+.fx-ball-spin-reverse {
+  animation: ballSpin 22s linear infinite reverse;
+  will-change: transform;
+}
+
+.fx-spark {
+  animation: sparkTwinkle 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fx-spark-delay {
+  animation: sparkTwinkle 3.2s ease-in-out 0.9s infinite;
+  will-change: transform, opacity;
+}
+
+.fx-spark-slow {
+  animation: sparkTwinkle 4.1s ease-in-out 1.4s infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-view-enter,
   .banner-ken-burns,
@@ -220,7 +298,15 @@
   .banner-sheen-gold::after,
   .banner-glow,
   .marquee-vertical-down,
-  .marquee-vertical-down-slow {
+  .marquee-vertical-down-slow,
+  .fx-ball-float,
+  .fx-ball-float-alt,
+  .fx-ball-float-slow,
+  .fx-ball-spin,
+  .fx-ball-spin-reverse,
+  .fx-spark,
+  .fx-spark-delay,
+  .fx-spark-slow {
     animation: none !important;
   }
 }

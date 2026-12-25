@@ -6,7 +6,8 @@ import {
   getMinutesFromTimeStr,
   type WibClockInfo,
 } from '../utils/wib';
-import HERO_TOGEL_URL from '../assets/images/hero_togel_gold_1798122471507.jpg';
+import BG_TOGEL_URL from '../assets/images/bg_togel_balls_1798214669004.jpg';
+import { TogelBannerFX } from './BannerEffects';
 
 interface TogelViewProps {
   clock: WibClockInfo;
@@ -111,20 +112,20 @@ export default function TogelView({ clock, togel, loading }: TogelViewProps) {
       {/* Luxury Obsidian & Champagne Gold Hero */}
       <section className="relative overflow-hidden rounded-2xl border border-sky-400/65 bg-[#061533] banner-sheen banner-frame-glow">
         <img
-          src={HERO_TOGEL_URL}
-          alt="Latar marmer hitam obsidian dengan aksen garis emas mewah"
+          src={BG_TOGEL_URL}
+          alt="Bola undian angka togel berkilau biru elektrik dan emas"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover opacity-92 brightness-115 contrast-105 banner-ken-burns"
+          className="absolute inset-0 h-full w-full object-cover opacity-95 brightness-110 contrast-105 banner-ken-burns"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-10 h-80 w-80 rounded-full bg-sky-400/45 blur-3xl banner-glow"
+          className="pointer-events-none absolute -top-24 right-10 h-80 w-80 rounded-full bg-sky-400/35 blur-3xl banner-glow"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-cyan-400/35 blur-3xl banner-glow"
+          className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl banner-glow"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040E26]/86 via-[#061B44]/58 to-[#061B44]/24" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040E26]/80 via-[#061B44]/48 to-[#061B44]/24" />
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/95 to-transparent"
@@ -134,21 +135,23 @@ export default function TogelView({ clock, togel, loading }: TogelViewProps) {
           className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/95 to-amber-400/80 shadow-[0_0_18px_rgba(14,165,233,0.85)]"
         />
 
+        <TogelBannerFX />
+
         <div className="relative z-10 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-2xl space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#F59E0B]">
+          <div className="max-w-2xl space-y-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.95),0_0_18px_rgba(0,0,0,0.75)]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide text-amber-300">
               <span>{togel?.wibDateLabel ?? clock.fullDateLabel}</span>
-              <span aria-hidden="true" className="text-sky-400">·</span>
+              <span aria-hidden="true" className="text-cyan-300">·</span>
               <span className="font-mono-num text-white">{clock.timeString} WIB</span>
-              <span aria-hidden="true" className="text-sky-400">·</span>
-              <span>BBFS 5 Digit</span>
+              <span aria-hidden="true" className="text-cyan-300">·</span>
+              <span className="text-cyan-200">BBFS 5 Digit</span>
             </div>
 
-            <h1 className="font-luxury text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-wide text-white leading-[1.15] [text-wrap:balance]">
+            <h1 className="font-luxury text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-wide text-white leading-[1.15] [text-wrap:balance]">
               Prediksi Togel MOLEKTOTO
             </h1>
 
-            <p className="text-sm sm:text-base text-sky-100/90 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base font-medium text-white/95 leading-relaxed max-w-xl">
               Pilih pasaran satu per satu untuk melihat tabel prediksi BBFS 5 angka, Angka Main, Colok Bebas, 4D/3D/2D Jitu, serta tabel Shio lengkap 2026 yang diperbarui otomatis setiap tanggal WIB.
             </p>
           </div>

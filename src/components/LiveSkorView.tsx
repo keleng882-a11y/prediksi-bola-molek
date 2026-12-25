@@ -20,6 +20,11 @@ import type { WibClockInfo } from '../utils/wib';
 import { DataErrorState, DataLoadingSkeleton, FormStrip } from './FormBadges';
 import MenuBanner from './MenuBanner';
 import LIVE_BANNER_URL from '../assets/images/banner_live_skor_1798127343449.jpg';
+import PLAYER_STRIKER_URL from '../assets/images/card_player_striker_1798214669379.jpg';
+import PLAYER_MIDFIELD_URL from '../assets/images/card_player_midfield_1798214669852.jpg';
+import PLAYER_KEEPER_URL from '../assets/images/card_player_keeper_1798214669508.jpg';
+
+const LIVE_PLAYER_ARTS = [PLAYER_STRIKER_URL, PLAYER_MIDFIELD_URL, PLAYER_KEEPER_URL];
 
 interface LiveSkorViewProps {
   clock: WibClockInfo;
@@ -1120,38 +1125,54 @@ export default function LiveSkorView({
         </div>
       ) : (
         <div className="space-y-5">
-          {groupedByLeague.map((group) => (
+          {groupedByLeague.map((group, groupIdx) => (
             <section
               key={group.league}
-              className="rounded-2xl border border-[#2B436B] bg-[#0A111E] overflow-hidden"
+              className="relative rounded-2xl border border-sky-400/45 bg-[#071329] overflow-hidden shadow-[0_0_26px_rgba(14,165,233,0.14)]"
             >
-              {/* League Group Header with subtle dark sapphire banner strip */}
-              <div className="relative overflow-hidden border-b border-[#2B436B] bg-gradient-to-r from-[#0F1F3A] via-[#0E182B] to-[#0B1424] px-5 py-3 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2 min-w-0">
+              {/* Bright Footballer & Stadium Action Backdrop per league card */}
+              <img
+                src={LIVE_PLAYER_ARTS[groupIdx % LIVE_PLAYER_ARTS.length]}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right brightness-115 contrast-105 opacity-48"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051024]/86 via-[#081734]/66 to-[#081734]/42"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040C1C]/82 via-transparent to-[#040C1C]/48"
+              />
+
+              {/* League Group Header with translucent sapphire banner strip */}
+              <div className="relative z-10 overflow-hidden border-b border-sky-400/30 bg-[#081734]/72 backdrop-blur-xs px-5 py-3 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2 min-w-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
                   <h2 className="text-sm sm:text-base font-bold text-white truncate">
                     {group.league}
                   </h2>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span className="text-xs text-slate-300 shrink-0">{group.country}</span>
+                  <span aria-hidden="true" className="text-sky-200/70">·</span>
+                  <span className="text-xs text-sky-100 shrink-0">{group.country}</span>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
                   <button
                     type="button"
                     onClick={() => onOpenStandings(group.league)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/35 bg-sky-500/12 px-2.5 py-1 text-xs font-semibold text-cyan-300 hover:bg-sky-500/20 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/50 bg-sky-500/20 px-2.5 py-1 text-xs font-semibold text-cyan-200 hover:bg-sky-500/30 transition-colors"
                   >
                     <Table2 className="h-3.5 w-3.5" />
                     Table
                   </button>
-                  <span className="font-mono-num text-xs font-bold text-sky-400">
+                  <span className="font-mono-num text-xs font-bold text-amber-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
                     {group.matches.length} Laga
                   </span>
                 </div>
               </div>
 
               {/* Compact Horizontal Match Rows */}
-              <div className="divide-y divide-[#172438]">
+              <div className="relative z-10 divide-y divide-sky-300/20">
                 {group.matches.map((match) => {
                   const isOpen = expandedId === match.id;
                   const isFav = favorites.has(match.id);
@@ -1170,8 +1191,8 @@ export default function LiveSkorView({
                             setExpandedId(isOpen ? null : match.id);
                           }
                         }}
-                        className={`cursor-pointer px-4 sm:px-5 py-3.5 transition-colors grid grid-cols-12 items-center gap-2 sm:gap-4 ${
-                          isOpen ? 'bg-[#101A2C]' : 'hover:bg-[#0E1727]'
+                        className={`cursor-pointer px-4 sm:px-5 py-3.5 transition-colors grid grid-cols-12 items-center gap-2 sm:gap-4 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] ${
+                          isOpen ? 'bg-[#0D1E3E]/72' : 'hover:bg-sky-400/12'
                         }`}
                       >
                         {/* Date & Time / Status */}

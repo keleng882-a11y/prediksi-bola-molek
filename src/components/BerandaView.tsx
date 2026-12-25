@@ -3,8 +3,19 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 import type { NavView, SportsDailyPayload, TogelDailyPayload } from '../types';
 import type { WibClockInfo } from '../utils/wib';
 import { FormStrip, DataLoadingSkeleton, DataErrorState } from './FormBadges';
-import HERO_STADIUM_URL from '../assets/images/hero_stadium_night_1798122470229.jpg';
-import HERO_TOGEL_URL from '../assets/images/hero_togel_gold_1798122471507.jpg';
+import { FootballBannerFX } from './BannerEffects';
+import PLAYER_STRIKER_URL from '../assets/images/card_player_striker_1798214669379.jpg';
+import PLAYER_MIDFIELD_URL from '../assets/images/card_player_midfield_1798214669852.jpg';
+import PLAYER_KEEPER_URL from '../assets/images/card_player_keeper_1798214669508.jpg';
+import BG_FOOTBALL_URL from '../assets/images/bg_football_arena_1798214668143.jpg';
+import BG_TOGEL_URL from '../assets/images/bg_togel_balls_1798214669004.jpg';
+
+const HERO_BANNER_URL = '/assets/aistudio/image_9ee2484e.png';
+const PREDICTION_CARD_ARTS = [
+  PLAYER_STRIKER_URL,
+  PLAYER_MIDFIELD_URL,
+  PLAYER_KEEPER_URL,
+];
 
 interface BerandaViewProps {
   clock: WibClockInfo;
@@ -98,29 +109,24 @@ export default function BerandaView({
 
   return (
     <div className="animate-view-enter space-y-10">
-      {/* Hero Banner — MOLEKTOTO Electric Blue & Amber Orange */}
-      <section className="relative overflow-hidden rounded-2xl border border-sky-400/60 bg-gradient-to-r from-[#062052] via-[#091836] to-[#2B1906] banner-sheen banner-frame-glow">
-        <div className="relative min-h-[340px] lg:min-h-[380px] flex items-end">
+      {/* Hero Banner — Custom Panoramic Double-Ball Stadium */}
+      <section className="relative overflow-hidden rounded-2xl border border-sky-400/65 bg-[#06183A] banner-sheen banner-frame-glow">
+        <div className="relative min-h-[290px] sm:aspect-[21/9] lg:aspect-[2135/736] w-full flex items-end">
           <img
-            src={HERO_STADIUM_URL}
-            alt="Stadion sepak bola modern malam hari di bawah lampu sorot"
+            src={HERO_BANNER_URL}
+            alt="Stadion sepak bola elektrik biru dan emas dengan dua bola menyala"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover object-center banner-ken-burns brightness-110 contrast-110 mix-blend-luminosity opacity-55"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          {/* MOLEKTOTO signature duotone color wash: Royal Blue left -> Amber Orange right */}
+          {/* Balanced subtle scrim so banner stays vivid and text stays sharp */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0059D6]/75 via-[#07265C]/55 to-[#E07B00]/68"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-16 h-80 w-80 rounded-full bg-[#0099FF]/55 blur-3xl banner-glow"
+            className="absolute inset-0 bg-gradient-to-r from-[#030C20]/76 via-[#030C20]/34 to-[#030C20]/30"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-12 h-80 w-80 rounded-full bg-[#F59E0B]/50 blur-3xl banner-glow"
+            className="absolute inset-0 bg-gradient-to-t from-[#030B1D]/82 via-[#030B1D]/20 to-transparent"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061229]/88 via-[#061229]/30 to-transparent" />
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 shadow-[0_0_16px_rgba(14,165,233,0.75)]"
@@ -129,29 +135,24 @@ export default function BerandaView({
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.7)]"
           />
-          <div className="relative z-10 w-full p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div className="max-w-2xl space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-sky-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+          <FootballBannerFX />
+          <div className="relative z-10 w-full p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div className="max-w-xl space-y-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(0,0,0,0.75)]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide text-sky-100">
                 <span>{clock.fullDateLabel}</span>
-                <span aria-hidden="true" className="text-sky-200/70">·</span>
-                <span className="font-mono-num text-cyan-300">{clock.timeString} WIB</span>
+                <span aria-hidden="true" className="text-sky-200/80">·</span>
+                <span className="font-mono-num text-cyan-200">{clock.timeString} WIB</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance] drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)]">
-                Prediksi Bola &amp; Live Skor{' '}
-                <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent">
-                  MOLEK
-                </span>
-                <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-                  TOTO
-                </span>
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.12] tracking-tight text-white [text-wrap:balance]">
+                Prediksi Bola &amp; Live Skor MOLEKTOTO
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-100/95 leading-relaxed max-w-xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+              <p className="text-xs sm:text-sm lg:text-[0.98rem] font-medium text-white/95 leading-relaxed max-w-lg">
                 Analisis pertandingan lintas liga Eropa dan Asia, laporan live skor lengkap dengan daftar pemain yang akan bertanding maupun sudah selesai, serta klasemen terbaru yang otomatis berganti mengikuti tanggal WIB.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onNavigate('prediksi')}
@@ -163,22 +164,24 @@ export default function BerandaView({
                 <button
                   type="button"
                   onClick={() => onNavigate('liveskor')}
-                  className="inline-flex items-center gap-2 rounded-lg border border-amber-300/70 bg-gradient-to-r from-amber-500/25 to-orange-500/25 px-5 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-400/35 hover:border-amber-200 transition-colors whitespace-nowrap backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 rounded-lg border border-amber-300/80 bg-[#0A1730]/55 px-5 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-400/30 hover:border-amber-200 transition-colors whitespace-nowrap backdrop-blur-xs"
                 >
                   Buka Live Skor
                 </button>
               </div>
             </div>
 
-            {/* Live Current Indonesia Time (WIB) Card */}
-            <div className="w-full lg:w-72 shrink-0 rounded-xl border border-amber-400/55 bg-[#07142C]/82 p-5 backdrop-blur-md shadow-[0_0_24px_rgba(245,158,11,0.25)]">
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono-num text-3xl sm:text-[2.1rem] font-bold tracking-tight text-white">
+            {/* Transparent Floating Live Clock (WIB) — No box/card */}
+            <div className="shrink-0 lg:text-right select-none">
+              <div className="flex items-baseline lg:justify-end gap-2">
+                <span className="font-mono-num text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
                   {clock.timeString}
                 </span>
-                <span className="text-sm font-extrabold text-amber-400">WIB</span>
+                <span className="text-sm sm:text-base font-extrabold text-amber-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                  WIB
+                </span>
               </div>
-              <div className="mt-1.5 text-xs text-sky-100/90">
+              <div className="mt-1 text-xs sm:text-sm font-medium text-sky-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
                 {clock.fullDateLabel}
               </div>
             </div>
@@ -213,7 +216,7 @@ export default function BerandaView({
           <DataErrorState message={sportsError} onRetry={onRetrySports} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sports?.predictions.slice(0, 6).map((pred) => (
+            {sports?.predictions.slice(0, 6).map((pred, idx) => (
               <div
                 key={pred.id}
                 onClick={() => onNavigate('prediksi')}
@@ -222,41 +225,56 @@ export default function BerandaView({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') onNavigate('prediksi');
                 }}
-                className="group cursor-pointer rounded-xl border border-[#2A446F] bg-[#12213D] p-5 transition-colors hover:border-sky-500/50 hover:bg-[#182A4A] flex flex-col justify-between gap-4"
+                className="group relative overflow-hidden cursor-pointer rounded-xl border border-[#2A446F] bg-[#0B172E] p-5 transition-all hover:border-sky-400/70 hover:shadow-[0_0_24px_rgba(14,165,233,0.2)] flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-300">
-                    <span className="truncate font-medium text-slate-300">{pred.league}</span>
+                <img
+                  src={PREDICTION_CARD_ARTS[idx % PREDICTION_CARD_ARTS.length]}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right brightness-115 contrast-105 opacity-70 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-85"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#061124]/86 via-[#0A1A36]/58 to-[#0A1A36]/22"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061124]/80 via-transparent to-[#061124]/30"
+                />
+
+                <div className="relative z-10 space-y-3">
+                  <div className="flex items-center justify-between text-xs text-sky-100/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                    <span className="truncate font-semibold text-sky-200">{pred.league}</span>
                     <span className="font-mono-num shrink-0">{pred.kickoffWib}</span>
                   </div>
 
                   <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0 space-y-1.5">
+                    <div className="min-w-0 space-y-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                       <div className="truncate text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
                         {pred.homeTeam}
                       </div>
-                      <div className="truncate text-base font-bold text-slate-200">
+                      <div className="truncate text-base font-bold text-slate-100">
                         {pred.awayTeam}
                       </div>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <div className="text-[11px] text-slate-300">Prediksi</div>
-                      <div className="font-mono-num text-xl font-bold text-sky-400">
+                    <div className="shrink-0 text-right drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                      <div className="text-[11px] text-sky-100/85">Prediksi</div>
+                      <div className="font-mono-num text-xl font-extrabold text-amber-300">
                         {pred.predictedScore}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-slate-100/90 leading-relaxed line-clamp-2 drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]">
                     {pred.analysis}
                   </p>
                 </div>
 
-                <div className="border-t border-[#263E66] pt-3 flex items-center justify-between gap-3 text-xs">
-                  <span className="font-semibold text-white truncate">
+                <div className="relative z-10 border-t border-sky-300/25 pt-3 flex items-center justify-between gap-3 text-xs drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                  <span className="font-bold text-white truncate">
                     {pred.recommendedPick}
                   </span>
-                  <span className="font-mono-num text-slate-300 shrink-0 whitespace-nowrap">
+                  <span className="font-mono-num text-cyan-300 shrink-0 whitespace-nowrap font-semibold">
                     HDP {pred.handicap}
                   </span>
                 </div>
@@ -290,9 +308,20 @@ export default function BerandaView({
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#2A446F] bg-[#12213D] overflow-hidden shadow-lg shadow-black/20">
+        <div className="relative rounded-xl border border-[#2A446F] bg-[#0B172E]/85 overflow-hidden shadow-lg shadow-black/25 backdrop-blur-xs">
+          <img
+            src={BG_FOOTBALL_URL}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-115 opacity-46"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08152C]/70 via-[#0B1C3A]/62 to-[#071226]/78"
+          />
+
           {/* Column headers (desktop) */}
-          <div className="hidden md:grid grid-cols-12 items-center gap-3 px-5 py-2.5 border-b border-[#263E66] bg-[#0C162B] text-[11px] font-semibold text-slate-300 uppercase tracking-wider">
+          <div className="relative z-10 hidden md:grid grid-cols-12 items-center gap-3 px-5 py-2.5 border-b border-sky-400/25 bg-[#09152B]/80 text-[11px] font-semibold text-slate-200 uppercase tracking-wider">
             <div className="col-span-2">Jadwal WIB</div>
             <div className="col-span-2">Liga</div>
             <div className="col-span-5 text-center">Pertandingan</div>
@@ -301,27 +330,27 @@ export default function BerandaView({
           </div>
 
           {sportsLoading ? (
-            <div className="p-6">
+            <div className="relative z-10 p-6">
               <DataLoadingSkeleton rows={5} />
             </div>
           ) : sportsError ? (
-            <div className="p-6">
+            <div className="relative z-10 p-6">
               <DataErrorState message={sportsError} onRetry={onRetrySports} />
             </div>
           ) : upcomingRows.length === 0 ? (
-            <div className="p-10 text-center text-sm text-slate-300">
+            <div className="relative z-10 p-10 text-center text-sm text-slate-200">
               Belum ada jadwal pertandingan akan datang saat ini.
             </div>
           ) : (
-            <div className="relative h-[340px] overflow-hidden marquee-vertical-container">
+            <div className="relative z-10 h-[340px] overflow-hidden marquee-vertical-container">
               {/* Subtle top & bottom fade masks */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-[#12213D] to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-[#0A172F]/90 to-transparent"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 bg-gradient-to-t from-[#12213D] to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 bg-gradient-to-t from-[#081226]/92 to-transparent"
               />
 
               <div className={shouldLoop ? `flex flex-col ${scrollAnimClass}` : 'flex flex-col'}>
@@ -330,7 +359,7 @@ export default function BerandaView({
                     key={`${match.id}-${idx}`}
                     type="button"
                     onClick={() => onNavigate('liveskor')}
-                    className="w-full text-left border-b border-[#22385E] px-5 py-3.5 transition-colors hover:bg-[#192D50] focus-visible:outline-2 focus-visible:outline-sky-400"
+                    className="w-full text-left border-b border-sky-300/15 px-5 py-3.5 transition-colors hover:bg-sky-500/12 focus-visible:outline-2 focus-visible:outline-sky-400"
                   >
                     {/* Desktop row */}
                     <div className="hidden md:grid grid-cols-12 items-center gap-3">
@@ -432,14 +461,24 @@ export default function BerandaView({
 
       {/* Split Lower Row: Top League Standings Preview + Distinct Togel Portal Banner */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Standings Preview */}
-        <div className="lg:col-span-7 rounded-xl border border-[#2A446F] bg-[#12213D] overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b border-[#2A446F] flex items-center justify-between gap-4">
+        {/* Standings Preview with Stadium & Goalkeeper Backdrop */}
+        <div className="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#2A446F] bg-[#0B172E]/88 flex flex-col">
+          <img
+            src={PLAYER_KEEPER_URL}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-115 opacity-42"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08152B]/72 via-[#0A1A34]/66 to-[#071124]/80"
+          />
+          <div className="relative z-10 px-6 py-4 border-b border-sky-400/25 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-white">
                 {topLeague ? `Klasemen ${topLeague.league}` : 'Klasemen Liga Utama'}
               </h2>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-200/85">
                 {topLeague ? `Musim ${topLeague.season} · Posisi teratas` : 'Posisi teratas liga'}
               </p>
             </div>
@@ -452,7 +491,7 @@ export default function BerandaView({
             </button>
           </div>
 
-          <div className="overflow-x-auto flex-1">
+          <div className="relative z-10 overflow-x-auto flex-1">
             {topLeague ? (
               <table className="w-full text-sm">
                 <thead>
@@ -501,15 +540,15 @@ export default function BerandaView({
           </div>
         </div>
 
-        {/* Distinct Obsidian & Gold Togel Portal Card */}
-        <div className="lg:col-span-5 relative overflow-hidden rounded-xl border border-[#6E4C18] bg-[#10121B] flex flex-col justify-between">
+        {/* Distinct Sapphire & Gold Togel Portal Card with Glowing Lottery Balls */}
+        <div className="lg:col-span-5 relative overflow-hidden rounded-xl border border-amber-400/55 bg-[#061533] flex flex-col justify-between shadow-[0_0_24px_rgba(14,165,233,0.18)]">
           <img
-            src={HERO_TOGEL_URL}
-            alt="Ruang eksklusif marmer hitam dan aksen emas untuk Prediksi Togel"
+            src={BG_TOGEL_URL}
+            alt="Bola undian angka togel berkilau biru dan emas"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
+            className="absolute inset-0 h-full w-full object-cover opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05122B]/92 via-[#06183A]/72 to-[#06183A]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#040E26]/92 via-[#051433]/68 to-[#051433]/35" />
 
           <div className="relative z-10 p-6 sm:p-8 flex flex-col justify-between h-full gap-6">
             <div className="space-y-3">
